@@ -1,0 +1,54 @@
+# ===========================
+# Parsing / Extraction
+# ===========================
+unstructured[local-inference,pdf]
+pdfplumber
+camelot-py[cv]          # needs: ghostscript (system pkg) for lattice mode
+tabula-py               # needs: Java (system JRE) for tabula
+
+# ===========================
+# OCR / Rasterization / CV
+# ===========================
+pytesseract
+pdf2image               # needs: poppler-utils (system pkg)
+Pillow
+opencv-python-headless
+paddlepaddle==3.1.1       # 3.x required by PaddleOCR 3.x
+paddleocr==3.2.0          # 2025-08 release, deps split; works on Py 3.12
+PyMuPDF==1.26.4            # keep this pin; no conflict with OCR 3.x
+
+
+# ===========================
+# Data handling / Utils
+# ===========================
+pandas
+numpy
+tqdm
+PyPDF2
+
+# ===========================
+# Quality filters (baseline)
+# ===========================
+datasketch              # dedup (placeholder)
+langid                  # simple LID fallback
+nltk
+
+# ===========================
+# PDF backend (avoid SWIG builds)
+# ===========================
+#PyMuPDF==1.21.0         # wheels for Py 3.12+; safe with --only-binary
+langid==1.1.6
+
+
+# ===========================
+# Optional future upgrades (keep commented until wired)
+# ===========================
+fasttext-wheel        # Preferred LID (has wheels)
+presidio-analyzer     # PII detection
+presidio-anonymizer
+transformers          # For PPL or model-based checks
+torch                 # Pulls large wheels; install only when needed
+sentencepiece
+huggingface-hub
+# spaCy English model wheel (pure wheel; OK with --only-binary)
+https://github.com/explosion/spacy-models/releases/download/en_core_web_sm-3.8.0/en_core_web_sm-3.8.0-py3-none-any.whl

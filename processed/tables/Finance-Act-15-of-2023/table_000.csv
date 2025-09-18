@@ -1,0 +1,5 @@
+"PRICE U.S. $ Between $","$RATE %"
+"75.00","0"
+"75.01 and 90.00","18"
+"90.01 and 200.00","SPT rate = Base SPT rate + 0.2%  (P – $90.00)"
+"200.01 and over","40”."
